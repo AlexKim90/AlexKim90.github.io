@@ -372,26 +372,18 @@ nav .brand{text-decoration:none}
     </article>
 
     <article class="case">
-      <div class="media" aria-label="Drawing: a shirt drops onto a hanger and settles by itself">
-        <svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid meet">
-          <path d="M120 70H480" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
-          <path d="M300 70v22a12 12 0 1 1 12 12" fill="none" stroke="var(--ink)" stroke-width="4"/>
-          <path d="M300 118L196 170h208z" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
-          <g class="drop">
-            <path d="M262 120c8 14 22 20 38 20s30-6 38-20l70 34 26 62-46 18-16-28v180H228V186l-16 28-46-18 26-62z" class="pc"/>
-            <path d="M262 120c8 14 22 20 38 20s30-6 38-20" fill="none" stroke="var(--co)" stroke-width="2"/>
-          </g>
-          <text x="300" y="420" text-anchor="middle" class="lbl dim">Auto Hanging, CLO 2024.2</text>
-        </svg>
+      <div class="mcol">
+        <div class="media pv" style="aspect-ratio:16/9"><video id="ahv" muted playsinline loop preload="metadata" poster="assets/autohang.jpg" src="assets/autohang.mp4" aria-label="Demo: one Python script hangs a T-shirt, turns it in three colorways, exports front and back, then folds it"></video></div>
+        <p class="mnote">One Python script: hang, check every colorway, fold, export.</p>
       </div>
       <div>
         <p class="yr">Side project, shipped in CLO 2024.2</p>
         <h3>A side project that became a patent</h3>
-        <ul class="nums"><li>Shipped in CLO 2024.2</li><li>Patent pending, Korea and US</li></ul>
+        <ul class="nums"><li>Shipped in CLO 2024.2</li><li>Patent pending, Korea and US</li><li>Now hangs and folds</li></ul>
         <dl class="steps">
           <div><dt>Problem</dt><dd>Putting a 3D garment on a hanger meant fiddling by hand, every single time.</dd></div>
           <div><dt>My move</dt><dd>Prototyped automatic hanging on the side, then pushed it into the product.</dd></div>
-          <div><dt>Result</dt><dd>Shipped to every CLO user in 2024.2, and filed as a patent with me as co-inventor: Korea in 2025, the US in progress.</dd></div>
+          <div><dt>Result</dt><dd>Shipped to every CLO user in 2024.2, and filed as a patent with me as co-inventor: Korea in 2025, the US in progress. Automatic folding came next, so one script now hangs, checks, folds and exports a garment.</dd></div>
         </dl>
       </div>
     </article>
@@ -842,6 +834,8 @@ prc.addEventListener('click', e => { const b = e.target.closest('button'); if (b
 prv.addEventListener('timeupdate', () => { if (prv.duration) prp.style.width = (prv.currentTime / prv.duration * 100) + '%'; });
 prv.addEventListener('ended', () => prPlay((pri + 1) % prClips.length));
 if (reduce) { prv.removeAttribute('autoplay'); prv.pause(); prv.controls = true; }
+const ahv = document.getElementById('ahv');
+new IntersectionObserver(es => { if (reduce) return; es[0].isIntersecting ? ahv.play().catch(() => {}) : ahv.pause(); }, {threshold:.4}).observe(ahv);
 const prio = new IntersectionObserver(es => { if (reduce) return; es[0].isIntersecting ? prv.play().catch(() => {}) : prv.pause(); });
 prio.observe(prv);
 
