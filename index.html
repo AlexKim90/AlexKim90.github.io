@@ -179,8 +179,8 @@ nav .brand{text-decoration:none}
 </section>
 
 <style>
-.case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(36px,5vw,64px);border-top:1px solid var(--line)}
-.case:nth-child(even) .media{order:2}
+.case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start;padding-block:clamp(36px,5vw,64px);border-top:1px solid var(--line)}
+.case:nth-of-type(even)>.media,.case:nth-of-type(even)>.mcol{order:2}
 .media{background:var(--soft);border-radius:22px;aspect-ratio:4/3;position:relative;overflow:hidden}
 .media svg{position:absolute;inset:0;width:100%;height:100%}
 .yr{font-size:14px;color:var(--mute);margin:0 0 10px}
@@ -191,7 +191,7 @@ nav .brand{text-decoration:none}
 .steps div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:14px}
 .steps dt{font-weight:600;font-size:14px;padding-top:2px}
 .steps dd{margin:0;color:var(--mute)}
-@media(max-width:860px){.case{grid-template-columns:minmax(0,1fr)}.case:nth-child(even) .media{order:0}.steps div{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(max-width:860px){.case{grid-template-columns:minmax(0,1fr)}.case:nth-of-type(even)>.media,.case:nth-of-type(even)>.mcol{order:0}.steps div{grid-template-columns:minmax(0,1fr);gap:0}}
 .mcol{display:flex;flex-direction:column;gap:12px}
 .media.pv{aspect-ratio:16/10;background:#0e0f14}
 .media.pv video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0e0f14}
@@ -237,6 +237,22 @@ nav .brand{text-decoration:none}
 @keyframes flow{to{stroke-dashoffset:-400}}
 .drop{animation:drop 4.5s cubic-bezier(.3,.7,.4,1) infinite;transform-box:view-box;transform-origin:300px 120px}
 @keyframes drop{0%{transform:translateY(-200px);opacity:0}25%{transform:translateY(0);opacity:1}35%{transform:rotate(4deg)}45%{transform:rotate(-3deg)}55%{transform:rotate(1.5deg)}65%,90%{transform:none;opacity:1}100%{opacity:0}}
+
+.media.tlm{aspect-ratio:auto;min-height:clamp(320px,30vw,440px)}
+.tlm{display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,3.5vw,40px)}
+.tlm .colh{margin:0 0 18px;font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:center}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:clamp(12px,2vw,20px);position:relative}
+.tl::before{content:"";position:absolute;left:calc(5.5em + 22px);top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:5.5em 20px minmax(0,1fr);column-gap:14px;align-items:start;position:relative}
+.tl li::before{content:"";grid-column:2;grid-row:1/3;width:14px;height:14px;margin:3px 0 0 1px;border-radius:50%;background:var(--bg);border:2px solid var(--line);position:relative;z-index:1}
+.tl li.on::before{width:18px;height:18px;margin:1px 0 0 -1px;background:var(--co);border-color:var(--co)}
+.tl time{grid-column:1;grid-row:1/3;text-align:right;font-weight:600;font-size:13px;color:var(--mute);padding-top:2px}
+.tl li.on time{color:var(--cor)}
+.tl b{grid-column:3;font-weight:600;font-size:15px;line-height:1.3}
+.tl span{grid-column:3;font-size:13.5px;color:var(--mute);line-height:1.4}
+@media(max-width:860px){.media.tlm{min-height:0}}
+@media(max-width:1100px){.steps div{grid-template-columns:minmax(0,1fr);gap:2px}}
+body{overflow-x:clip}
 </style>
 <section class="band" id="work">
   <div class="wrap">
@@ -244,20 +260,7 @@ nav .brand{text-decoration:none}
     <p class="kick">Six projects I'd point to first. Customer names stay out; they'd prefer it that way.</p>
 
     <article class="case">
-      <div class="media" aria-label="Drawing: a timeline from the first customer proposal in August 2025 to the CLO-SET 2.0 launch on 26 November 2026">
-        <svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid meet">
-          <text x="300" y="40" text-anchor="middle" class="colh">CLO-SET 2.0, first proposal to launch</text>
-          <path d="M140 80V380" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/>
-          <g class="flow" fill="none" stroke="var(--cor)" stroke-width="4" stroke-linecap="round"><path d="M140 80V380"/></g>
-          <g>
-            <circle cx="140" cy="80" r="9" class="box"/><text x="72" y="85" text-anchor="end" class="rl" style="fill:var(--mute)">Aug 2025</text><text x="170" y="78" class="bt">First customer proposal</text><text x="170" y="98" class="lbl dim" style="font-weight:500;font-size:13px">Started with a brand visit</text>
-            <circle cx="140" cy="155" r="9" class="box"/><text x="72" y="160" text-anchor="end" class="rl" style="fill:var(--mute)">Apr 2026</text><text x="170" y="153" class="bt">Vision taken to five regions</text><text x="170" y="173" class="lbl dim" style="font-weight:500;font-size:13px">What we build, and what we say before launch</text>
-            <circle cx="140" cy="230" r="9" class="box"/><text x="72" y="235" text-anchor="end" class="rl" style="fill:var(--mute)">Aug 2026</text><text x="170" y="228" class="bt">One program, one Jira workflow</text><text x="170" y="248" class="lbl dim" style="font-weight:500;font-size:13px">Weekly decisions across every team</text>
-            <circle cx="140" cy="305" r="9" class="box"/><text x="72" y="310" text-anchor="end" class="rl" style="fill:var(--mute)">Nov 2026</text><text x="170" y="303" class="bt">Launch scope set</text><text x="170" y="323" class="lbl dim" style="font-weight:500;font-size:13px">Only finished work ships. A path from 1.0</text>
-            <circle cx="140" cy="380" r="12" class="boxm"/><text x="72" y="385" text-anchor="end" class="rl">26 Nov</text><text x="170" y="378" class="bt">Launched</text><text x="170" y="398" class="lbl dim" style="font-weight:500;font-size:13px">First public demo in Seoul the day before</text>
-          </g>
-        </svg>
-      </div>
+      <div class="media tlm"><p class="colh">CLO-SET 2.0, first proposal to launch</p><ol class="tl"><li><time>Aug 2025</time><b>First customer proposal</b><span>Started with a brand visit</span></li><li><time>Apr 2026</time><b>Vision taken to five regions</b><span>What we build, and what we say before launch</span></li><li><time>Aug 2026</time><b>One program, one Jira workflow</b><span>Weekly decisions across every team</span></li><li><time>Nov 2026</time><b>Launch scope set</b><span>Only finished work ships. A path from 1.0</span></li><li class="on"><time>26 Nov</time><b>Launched</b><span>First public demo in Seoul the day before</span></li></ol></div>
       <div>
         <p class="yr">CLO-SET 2.0, August 2025 to November 2026. From the first proposal to launch</p>
         <h3>A new product, from the first proposal to launch</h3>
@@ -272,9 +275,9 @@ nav .brand{text-decoration:none}
 
     <article class="case">
       <div class="mcol">
-        <div class="media pv"><video id="prv" muted playsinline autoplay preload="metadata" poster="assets/pr-cutlines.jpg" src="assets/pr-cutlines.mp4"></video><div class="prog" id="prp"></div></div>
+        <div class="media pv"><video id="prv" muted playsinline autoplay preload="metadata" poster="assets/pr-custom.jpg" src="assets/pr-custom.mp4"></video><div class="prog" id="prp"></div></div>
         <div class="chips" id="prc"></div>
-        <p class="mnote" id="prn">Change the neckline, and every cut line updates with the new shape.</p>
+        <p class="mnote" id="prn">Measure on the pattern itself and place graphics by measurement.</p>
       </div>
       <div>
         <p class="yr">Production Ready initiative, 2025 to 2026. Initiative lead</p>
@@ -282,7 +285,7 @@ nav .brand{text-decoration:none}
         <ul class="nums"><li>75+ features</li><li>4 CLO releases</li><li>Plot and cut straight from CLO</li></ul>
         <dl class="steps">
           <div><dt>Problem</dt><dd>Brands trusted 3D for sampling, then rebuilt everything in 2D CAD for production. Patterns lost data and grading broke on the way.</dd></div>
-          <div><dt>My move</dt><dd>Started from the cutting room, not new visuals: pattern exchange, grading across sizes, nesting and markers, shrinkage, plotter and cutter output.</dd></div>
+          <div><dt>My move</dt><dd>Started from the cutting room, not new visuals: pattern exchange, grading across sizes, nesting and markers, shrinkage, plotter and cutter output. Led the graphic pitch sheet myself, so artwork reaches the vendor as a spec, not a screenshot.</dd></div>
           <div><dt>Result</dt><dd>Customers began plotting and cutting from CLO instead of separate CAD software, validated on an industrial cutting machine. Marker efficiency is the next fight.</dd></div>
         </dl>
       </div>
@@ -512,7 +515,8 @@ nav .brand{text-decoration:none}
 .cov li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
 .cov li a{text-decoration:none;font-weight:500}
 .cov li span{color:var(--mute);font-size:14px;white-space:nowrap}
-@media(max-width:960px){.qs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px){.qs{grid-template-columns:repeat(2,minmax(0,1fr))}#press .lead,.cov ul{grid-template-columns:minmax(0,1fr)}}
+.cov li a{min-width:0}
 @media(max-width:700px){.qs,.cov ul{grid-template-columns:minmax(0,1fr)}#press .lead{grid-template-columns:minmax(0,1fr)}.cov li{flex-direction:column;gap:2px}}
 </style>
 <section class="band" id="press">
@@ -843,11 +847,11 @@ document.getElementById('talks').innerHTML = talks.map(([y, l]) => '<div><h3>' +
 
 /* production ready clips */
 const prClips = [
-  ['pr-cutlines', 'Cut lines follow the shape', 'Change the neckline, and every cut line updates with the new shape.'],
-  ['pr-grading', 'Grading across sizes', 'Fit and drape stay consistent as the garment moves through every size.'],
+  ['pr-custom', 'Custom measurements', 'Measure on the pattern itself and place graphics by measurement.'],
+  ['pr-pitch', 'Graphic pitch sheet', 'Every artwork with its placement and print details, by colorway, in one PDF for the vendor.'],
   ['pr-graphic', 'Graphics by size', 'Logos and prints are placed and scaled for each size group.'],
-  ['pr-align', 'Print layout alignment', 'Patterns and prints line up in the layout that goes to the cutter.'],
-  ['pr-custom', 'Custom measurements', 'Measure on the pattern itself and place graphics by measurement.']
+  ['pr-grading', 'Grading across sizes', 'Fit and drape stay consistent as the garment moves through every size.'],
+  ['pr-align', 'Print layout alignment', 'Patterns and prints line up in the layout that goes to the cutter.']
 ];
 const prv = document.getElementById('prv'), prp = document.getElementById('prp'), prc = document.getElementById('prc'), prn = document.getElementById('prn');
 let pri = 0;
